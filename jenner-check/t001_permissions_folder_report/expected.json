@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T17:07:31.342886Z",
+  "_captured_run_id": "r_f8f9950d23f441f1a590fc409d1d4aec",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SUBID has 2 observations and 13 variables.",
+    "NOTE: Table WORK.LEFT_SQL created, with 2 rows and 20 columns.",
+    "NOTE: There were 2 observations read from the data set WORK.LEFT_SQL."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

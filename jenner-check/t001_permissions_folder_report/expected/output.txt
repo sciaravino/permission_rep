@@ -1,0 +1,20 @@
+                                                   The Jenner System               17:07 Monday, December 14, 2026     1
+
+                                          ordinal_
+           Obs    folderURI              principal    version    type     name        create    delete
+
+            1     /folders/folders/a1        1           1       user     alice       permit     deny
+            2     /folders/folders/b2        1           1       group    analysts    deny       deny
+
+                                                                                     ordinal_
+           Obs    remove    secure    update    add       read      id    labeled      items     description
+
+            1      deny      deny     permit    permit    permit    a1    Public         1         Shared
+            2      deny      deny     deny      deny      permit    b2    Reports        2         Reports
+
+
+           Obs    createdby    modifiedby    creationtimestamp       modifiedtimestamp
+
+            1       admin        admin       2024-01-01T00:00:00Z    2024-02-01T00:00:00Z
+            2       sas          sas         2024-01-05T00:00:00Z    2024-02-05T00:00:00Z
+

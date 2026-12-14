@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample stand-ins for the REST responses (fullperm, resp.items); the steps below are from Permissions.sas */
+5          libname resp "%sysfunc(pathname(work))";
+NOTE: Libref RESP refers to the same physical library as WORK.
+NOTE: Libref RESP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f8f9950d23f441f1a590fc409d1d4aec/work/6d570ab3-93b1-4781-b54b-9823587cbb31
+6          data resp.items;
+7            length id $36 name $40 description $60 createdby modifiedby $20;
+8            ordinal_items=1; id='a1'; name='Public'; description='Shared'; createdby='admin'; modifiedby='admin'; creationtimestamp='2024-01-01T00:00:00Z'; modifiedtimestamp='2024-02-01T00:00:00Z'; output;
+9            ordinal_items=2; id='b2'; name='Reports'; description='Reports'; createdby='sas'; modifiedby='sas'; creationtimestamp='2024-01-05T00:00:00Z'; modifiedtimestamp='2024-02-05T00:00:00Z'; output;
+10         run;
+
+NOTE: The data set RESP.ITEMS has 2 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         data fullperm;
+12           length folderURI $80 ordinal_principal 8 version 8 type $32 name $32 create delete remove secure update add read $12;
+13           folderURI='/folders/folders/a1'; ordinal_principal=1; version=1; type='user'; name='alice'; create='permit'; delete='deny'; remove='deny'; secure='deny'; update='permit'; add='permit'; read='XXXXXXXX'; output;
+14           folderURI='/folders/folders/b2'; ordinal_principal=1; version=1; type='group'; name='analysts'; create='deny'; delete='deny'; remove='deny'; secure='deny'; update='deny'; add='deny'; read='XXXXXXXX'; output;
+15         run;
+
+NOTE: The data set WORK.FULLPERM has 2 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         data subid;
+18         	set fullperm;
+19         	id = scan(folderURI, 3, '/');
+20         run;
+
+NOTE: There were 2 observations read from the data set WORK.FULLPERM.
+NOTE: The data set WORK.SUBID has 2 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+21
+22         proc sql;
+23         	create table left_sql as
+24         	select a.*,	b.name as labeled, b.ordinal_items, b.description, b.createdby, b.modifiedby, b.creationtimestamp, b.modifiedtimestamp
+25         		from subid a
+26         			left join
+27         				resp.items b
+28         				on a.id = b.id
+29         			order by ordinal_items, ordinal_principal;
+NOTE: Table WORK.LEFT_SQL created, with 2 rows and 20 columns.
+30         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+31         proc print data=left_sql; run;
+
+NOTE: There were 2 observations read from the data set WORK.LEFT_SQL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
